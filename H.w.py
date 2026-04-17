@@ -1,28 +1,24 @@
 class Vehicle:
-    def __init__(self, brand, model):
-        self.brand = brand
-        self.model = model
+    def __init__(self, capacity, fare_per_person):
+        self.capacity = capacity
+        self.fare_per_person = fare_per_person
 
-    def display_info(self):
-        print(f"Vehicle: {self.brand} {self.model}")
+    def total_fare(self):
+        return self.capacity * self.fare_per_person
+
 
 # Child class
 class Bus(Vehicle):
-    def __init__(self, brand, model, capacity):
-        # Call the parent constructor
-        super().__init__(brand, model)
-        self.capacity = capacity
+    def __init__(self, capacity, fare_per_person):
+        super().__init__(capacity, fare_per_person)
 
-    def display_info(self):
-        # Extend the parent method
-        super().display_info()
-        print(f"Capacity: {self.capacity} passengers")
+    # Override the total_fare method to add extra charges
+    def total_fare(self):
+        base_fare = super().total_fare()
+        # Suppose buses have 10% maintenance charge
+        return base_fare + (0.1 * base_fare)
 
-    def is_full(self, passengers):
-        return passengers >= self.capacity
 
 # Example usage
-school_bus = Bus("Tata", "Starbus", 50)
-school_bus.display_info()
-
-print("Is the bus full?", school_bus.is_full(55))  # Output: True
+bus1 = Bus(capacity=50, fare_per_person=100)
+print("Total Bus Fare:", bus1.total_fare())
